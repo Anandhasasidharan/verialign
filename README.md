@@ -23,6 +23,16 @@ and receive the original completion with a claim-by-claim evidence report.
 Use its response policy to pass, warn, or block. You can also verify text
 directly with `POST /v1/verify`.
 
+## OWASP Top 10 for Agentic Applications (2026)
+
+This project addresses selected risks from the [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/). The mapping describes scoped controls and assessment capabilities, not OWASP certification or complete prevention.
+
+| OWASP risk | Coverage type | Project capability and evidence |
+| --- | --- | --- |
+| [ASI09: Human-Agent Trust Exploitation](https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/) | Supporting mitigation | Claim-level evidence, contradiction signals, tool-result grounding and configurable pass/warn/block response handling give users a basis for checking persuasive but unsupported outputs. [Tool grounding](verialign/verification/tool_grounder.py) · [Response handler](verialign/proxy/middleware/response_handler.py). |
+
+**Scope and limitations:** Trust scores are heuristic and the default policy is pass-through. Evidence checks may miss false claims; the [FEVER evaluation](eval/report.md) reports limitations. This does not authenticate agent intent, prevent social engineering universally, or replace human approval.
+
 ## What it looks like
 
 | 🟢 Pass through | 🟠 Warn | 🔴 Block |
